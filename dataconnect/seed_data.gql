@@ -1,0 +1,135 @@
+mutation CreateDemoData @transaction @auth(level: USER, insecureReason: "This operation is for seeding data and should only be run by authenticated users.") {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      displayName: "Alice Smith",
+      role: "customer",
+      createdAt: "2023-01-01T10:00:00Z",
+      email: "alice.smith@example.com",
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      displayName: "Bob Johnson",
+      role: "associate",
+      createdAt: "2023-01-02T11:00:00Z",
+      email: "bob.johnson@example.com",
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440002",
+      displayName: "Charlie Brown",
+      role: "customer",
+      createdAt: "2023-01-03T12:00:00Z",
+      email: "charlie.brown@example.com",
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440003",
+      displayName: "Diana Prince",
+      role: "associate",
+      createdAt: "2023-01-04T13:00:00Z",
+      email: "diana.prince@example.com",
+    }
+  ]),
+  store_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440010",
+      name: "Main Street Store",
+      address: "123 Main St, Anytown, USA",
+      createdAt: "2023-01-05T09:00:00Z",
+      phoneNumber: "555-1111",
+      operatingHours: "9 AM - 5 PM",
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440011",
+      name: "Oak Avenue Branch",
+      address: "456 Oak Ave, Otherville, USA",
+      createdAt: "2023-01-06T09:30:00Z",
+      phoneNumber: "555-2222",
+      operatingHours: "10 AM - 6 PM",
+    }
+  ]),
+  product_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440020",
+      name: "Wireless Headphones",
+      price: 99.99,
+      createdAt: "2023-01-07T14:00:00Z",
+      storeId: "550e8400-e29b-41d4-a716-446655440010",
+      description: "High-quality wireless headphones with noise cancellation.",
+      category: "Electronics",
+      imageUrl: "https://example.com/headphones.jpg",
+      sku: "WH001",
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440021",
+      name: "Ergonomic Office Chair",
+      price: 249.00,
+      createdAt: "2023-01-08T15:00:00Z",
+      storeId: "550e8400-e29b-41d4-a716-446655440011",
+      description: "Comfortable and adjustable office chair for long working hours.",
+      category: "Furniture",
+      imageUrl: "https://example.com/chair.jpg",
+      sku: "OC002",
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440022",
+      name: "Smartwatch",
+      price: 199.99,
+      createdAt: "2023-01-09T16:00:00Z",
+      storeId: "550e8400-e29b-41d4-a716-446655440010",
+      description: "Feature-rich smartwatch for fitness tracking and notifications.",
+      category: "Wearables",
+      imageUrl: "https://example.com/smartwatch.jpg",
+      sku: "SW003",
+    }
+  ]),
+  appointment_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440030",
+      customerId: "550e8400-e29b-41d4-a716-446655440000",
+      associateId: "550e8400-e29b-41d4-a716-446655440001",
+      storeId: "550e8400-e29b-41d4-a716-446655440010",
+      appointmentTime: "2023-01-10T10:30:00Z",
+      status: "scheduled",
+      createdAt: "2023-01-09T09:00:00Z",
+      purpose: "Product consultation",
+      customerNotes: "Interested in new headphones.",
+      associateNotes: "Prepare information on latest headphone models.",
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440031",
+      customerId: "550e8400-e29b-41d4-a716-446655440002",
+      associateId: "550e8400-e29b-41d4-a716-446655440003",
+      storeId: "550e8400-e29b-41d4-a716-446655440011",
+      appointmentTime: "2023-01-11T14:00:00Z",
+      status: "completed",
+      createdAt: "2023-01-10T09:30:00Z",
+      purpose: "Service inquiry",
+      customerNotes: "Question about office chair assembly.",
+      associateNotes: "Provided assembly instructions and tips.",
+    }
+  ]),
+  serviceRequest_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440040",
+      customerId: "550e8400-e29b-41d4-a716-446655440000",
+      associateId: "550e8400-e29b-41d4-a716-446655440001",
+      storeId: "550e8400-e29b-41d4-a716-446655440010",
+      requestType: "Technical Support",
+      status: "in_progress",
+      createdAt: "2023-01-12T11:00:00Z",
+      notes: "Troubleshooting headphone connectivity issues.",
+      locationInStore: "Electronics Department",
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440041",
+      customerId: "550e8400-e29b-41d4-a716-446655440002",
+      associateId: "550e8400-e29b-41d4-a716-446655440003",
+      storeId: "550e8400-e29b-41d4-a716-446655440011",
+      requestType: "Product Exchange",
+      status: "pending",
+      createdAt: "2023-01-13T10:00:00Z",
+      notes: "Customer wants to exchange office chair for a different model.",
+      locationInStore: "Customer Service Desk",
+    }
+  ])
+}

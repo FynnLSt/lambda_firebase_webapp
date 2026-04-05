@@ -1,0 +1,51 @@
+type User @table {
+  displayName: String!
+  role: String!
+  createdAt: Timestamp!
+  email: String
+  photoUrl: String
+  storeLocation: Store
+  lastActive: Timestamp
+}
+
+type Store @table {
+  name: String!
+  address: String!
+  createdAt: Timestamp!
+  phoneNumber: String
+  operatingHours: String
+}
+
+type Product @table {
+  name: String!
+  price: Float!
+  createdAt: Timestamp!
+  store: Store!
+  description: String
+  category: String
+  imageUrl: String
+  sku: String
+}
+
+type ServiceRequest @table {
+  customer: User!
+  associate: User
+  store: Store!
+  requestType: String!
+  status: String!
+  createdAt: Timestamp!
+  notes: String
+  locationInStore: String
+}
+
+type Appointment @table {
+  customer: User!
+  associate: User
+  store: Store!
+  appointmentTime: Timestamp!
+  status: String!
+  createdAt: Timestamp!
+  purpose: String
+  customerNotes: String
+  associateNotes: String
+}

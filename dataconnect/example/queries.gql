@@ -1,0 +1,54 @@
+query AllStores @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  stores {
+    id
+    name
+    address
+    phoneNumber
+    operatingHours
+  }
+}
+
+query MyAppointments @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  appointments(where: {customer: {id_expr: "auth.uid"}}) {
+    id
+    appointmentTime
+    status
+    purpose
+    store {
+      name
+      address
+    }
+    associate {
+      displayName
+    }
+  }
+}
+
+mutation CreateServiceRequest($requestType: String!, $notes: String, $locationInStore: String, $storeId: UUID!) @auth(level: USER) {
+  serviceRequest_insert(
+    data: {
+      requestType: $requestType
+      notes: $notes
+      locationInStore: $locationInStore
+      storeId: $storeId
+      customerId_expr: "auth.uid"
+      status: "PENDING"
+      createdAt_expr: "request.time"
+    }
+  ) {
+    id
+  }
+}
+
+mutation UpdateMyProfile($displayName: String, $email: String, $photoUrl: String) @auth(level: USER) {
+  user_update(
+    key: {id_expr: "auth.uid"},
+    data: {
+      displayName: $displayName
+      email: $email
+      photoUrl: $photoUrl
+    }
+  ) {
+    id
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "projects": {
+    "default": "Snap2Give",
+    "Snap2Give_Website": "snap2give-9d20c",
+    "Snap2Give": "snap2give-9d20c"
+  },
+  "targets": {},
+  "etags": {}
+}
